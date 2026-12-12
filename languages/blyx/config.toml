@@ -1,0 +1,15 @@
+name = "Blyx"
+grammar = "blyx"
+path_suffixes = ["blyx"]
+first_line_pattern = "^#!.*\\bblyx(c)?\\b"
+line_comments = ["// "]
+block_comment = ["/* ", " */"]
+autoclose_before = ";:.,=}])>"
+brackets = [
+  { start = "{", end = "}", close = true, newline = true },
+  { start = "[", end = "]", close = true, newline = true },
+  { start = "(", end = ")", close = true, newline = true },
+  { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
+  { start = "'", end = "'", close = true, newline = false, not_in = ["string", "comment"] },
+  { start = "/*", end = " */", close = true, newline = true, not_in = ["string", "comment"] },
+]
